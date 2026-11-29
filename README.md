@@ -77,7 +77,13 @@ Each file is converted once and the result is kept in a cache, so opening the
 same file again (or an assembly whose parts were opened before) is about 20
 times faster. The cache is keyed by the file's contents, so a changed file is
 always converted afresh. It lives in FreeCAD's cache folder, under `sw2fc`
-(on Linux `~/.cache/FreeCAD/Cache/sw2fc`), and is safe to delete.
+(on Linux `~/.cache/FreeCAD/Cache/sw2fc`), and is safe to delete. On Windows
+that folder is inside the temp folder, which the system may clean; to keep the
+cache elsewhere, set the text setting `CacheDir` under
+`BaseApp/Preferences/Mod/SolidWorksImport` in **Tools → Edit parameters…** (or
+the `SW2FC_CACHE` environment variable). The cache is kept under 2 GB, dropping
+the least recently used parts first; change that with the integer setting
+`CacheMB` (or `SW2FC_CACHE_MB`).
 
 Big parts (hundreds or thousands of faces) can be rebuilt in several processes
 at once, with the same result: pass `-j N` on the command line (`-j 0` uses one
